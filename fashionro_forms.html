@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fashion RO — Formulare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Montserrat:wght@200;300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --parchment: #F5F0E8;
+      --parchment-dark: #EDE7D8;
+      --ink: #0D0D0D;
+      --ink-soft: #2A2A2A;
+      --terracotta: #B5502A;
+      --terracotta-light: #D4623A;
+      --muted: #888073;
+      --border: #D8D1C4;
+      --white: #FDFAF5;
+      --font-display: 'Archivo Black', sans-serif;
+      --font-body: 'Montserrat', sans-serif;
+      --font-serif: 'Cormorant Garamond', serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--parchment);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── GRAIN OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.5;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: relative;
+      padding: 4rem 2rem 3rem;
+      text-align: center;
+      border-bottom: 0.5px solid var(--border);
+      background: var(--parchment);
+    }
+
+    .header-label {
+      font-family: var(--font-body);
+      font-weight: 200;
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .header-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-transform: uppercase;
+    }
+
+    .header-title span {
+      color: var(--terracotta);
+    }
+
+    .header-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-top: 1.25rem;
+      font-weight: 300;
+    }
+
+    .header-rule {
+      width: 40px;
+      height: 1px;
+      background: var(--terracotta);
+      margin: 1.5rem auto 0;
+    }
+
+    /* ── NAVIGATION TABS ── */
+    .tab-nav {
+      display: flex;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--parchment);
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 1.1rem 1rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-weight: 200;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .tab-btn::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--terracotta);
+      transition: width 0.3s ease;
+    }
+
+    .tab-btn.active {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .tab-btn.active::after {
+      width: 100%;
+    }
+
+    .tab-btn:hover { color: var(--ink); }
+
+    /* ── MAIN LAYOUT ── */
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 1.5rem 6rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── FORM PANELS ── */
+    .form-panel {
+      display: none;
+      animation: fadeUp 0.4s ease forwards;
+    }
+
+    .form-panel.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── FORM HEADER ── */
+    .form-header {
+      padding: 3rem 0 2rem;
+      border-bottom: 0.5px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+
+    .form-eyebrow {
+      font-family: var(--font-body);
+      font-weight: 200;
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 0.75rem;
+    }
+
+    .form-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+
+    .form-desc {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--muted);
+      margin-top: 0.75rem;
+      line-height: 1.6;
+    }
+
+    /* ── FORM FIELDS ── */
+    .field-group {
+      margin-bottom: 1.75rem;
+    }
+
+    .field-group.half-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    label {
+      display: block;
+      font-family: var(--font-body);
+      font-weight: 200;
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    label .req {
+      color: var(--terracotta);
+      margin-left: 2px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 0.5px solid var(--border);
+      padding: 0.6rem 0;
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.9rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.25s ease;
+      border-radius: 0;
+      -webkit-appearance: none;
+    }
+
+    input::placeholder, textarea::placeholder { color: var(--border); }
+
+    input:focus, select:focus, textarea:focus {
+      border-bottom-color: var(--terracotta);
+    }
+
+    select {
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888073' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 4px center;
+      padding-right: 1.5rem;
+    }
+
+    textarea { resize: vertical; min-height: 80px; line-height: 1.6; }
+
+    /* ── CHECKBOX GROUP ── */
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 0.25rem;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+
+    .checkbox-item input[type="checkbox"] {
+      width: 14px;
+      height: 14px;
+      min-width: 14px;
+      border: 0.5px solid var(--border);
+      border-radius: 0;
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      cursor: pointer;
+      position: relative;
+      transition: border-color 0.2s;
+      padding: 0;
+    }
+
+    .checkbox-item input[type="checkbox"]:checked {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+    }
+
+    .checkbox-item input[type="checkbox"]:checked::after {
+      content: '';
+      position: absolute;
+      left: 3px;
+      top: 1px;
+      width: 5px;
+      height: 8px;
+      border: 1.5px solid white;
+      border-top: none;
+      border-left: none;
+      transform: rotate(45deg);
+    }
+
+    .checkbox-item span {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+
+    /* ── RADIO GROUP ── */
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.4rem;
+    }
+
+    .radio-pill {
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+
+    .radio-pill input[type="radio"] { display: none; }
+
+    .radio-pill label {
+      margin: 0;
+      padding: 0.4rem 0.9rem;
+      border: 0.5px solid var(--border);
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: var(--muted);
+    }
+
+    .radio-pill input[type="radio"]:checked + label {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--parchment);
+    }
+
+    /* ── DIVIDER ── */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2.25rem 0 1.75rem;
+    }
+
+    .section-divider span {
+      font-family: var(--font-body);
+      font-weight: 200;
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .section-divider::before,
+    .section-divider::after {
+      content: '';
+      flex: 1;
+      height: 0.5px;
+      background: var(--border);
+    }
+
+    /* ── SUBMIT BUTTON ── */
+    .submit-btn {
+      width: 100%;
+      padding: 1.1rem;
+      background: var(--ink);
+      color: var(--parchment);
+      border: none;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.15s ease;
+      margin-top: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .submit-btn::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 100%;
+      background: var(--terracotta);
+      transition: width 0.3s ease;
+      z-index: 0;
+    }
+
+    .submit-btn:hover::before { width: 100%; }
+
+    .submit-btn span { position: relative; z-index: 1; }
+
+    .submit-btn:active { transform: scale(0.99); }
+
+    /* ── SUCCESS STATE ── */
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 3rem 1rem;
+      animation: fadeUp 0.4s ease forwards;
+    }
+
+    .success-msg.show { display: block; }
+
+    .success-icon {
+      width: 48px;
+      height: 48px;
+      border: 0.5px solid var(--terracotta);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      color: var(--terracotta);
+      font-size: 1.2rem;
+    }
+
+    .success-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+
+    .success-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--muted);
+      margin-top: 0.5rem;
+      font-size: 1rem;
+    }
+
+    /* ── FOOTER NOTE ── */
+    .form-note {
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      margin-top: 1rem;
+      line-height: 1.7;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 0.5px solid var(--border);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 200;
+      position: relative;
+      z-index: 1;
+    }
+
+    footer strong {
+      color: var(--terracotta);
+      font-weight: 500;
+    }
+
+    @media (max-width: 520px) {
+      .field-group.half-grid { grid-template-columns: 1fr; }
+      .header-title { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <p class="header-label">Industria modei din România</p>
+    <h1 class="header-title">Fashion<br><span>Jobs</span><br>România</h1>
+    <p class="header-sub">Oportunități · Cariere · Comunitate</p>
+    <div class="header-rule"></div>
+  </header>
+
+  <!-- TAB NAVIGATION -->
+  <nav class="tab-nav">
+    <button class="tab-btn active" onclick="switchTab('brands', this)">
+      01 — Branduri &amp; Designeri
+    </button>
+    <button class="tab-btn" onclick="switchTab('talent', this)">
+      02 — Talent &amp; Studenți
+    </button>
+  </nav>
+
+  <main>
+
+    <!-- ══════════════════════════════════════════
+         FORM 1 — BRANDS / DESIGNERS HIRING
+    ══════════════════════════════════════════ -->
+    <section id="form-brands" class="form-panel active">
+      <div class="form-header">
+        <p class="form-eyebrow">Postează un job</p>
+        <h2 class="form-title">Cauți<br>talent?</h2>
+        <p class="form-desc">Completează formularul de mai jos și vom publica anunțul tău pe pagina noastră de Instagram. Gratuit.</p>
+      </div>
+
+      <div id="brands-form-wrap">
+        <form id="brands-form" onsubmit="const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzFn8GvrKdoVhTIShZROjuKtaaq1Sk38_DC5MRseuMUnR8dCkPAf569xShPAYPsQvrl/exec';
+
+function handleSubmit(e, formId) {
+  e.preventDefault();
+  const form = e.target;
+  const formData = new FormData(form);
+  const data = { formType: formId };
+
+  formData.forEach((value, key) => {
+    if (data[key]) {
+      if (!Array.isArray(data[key])) data[key] = [data[key]];
+      data[key].push(value);
+    } else {
+      data[key] = value;
+    }
+  });
+
+  const btn = form.querySelector('.submit-btn');
+  btn.innerHTML = 'Se trimite...';
+  btn.disabled = true;
+
+  fetch(SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  }).then(() => {
+    document.getElementById(formId + '-form-wrap').style.display = 'none';
+    document.getElementById(formId + '-success').classList.add('show');
+  }).catch(() => {
+    btn.innerHTML = 'Eroare — încearcă din nou';
+    btn.disabled = false;
+  });
+}(event, 'brands')">
+
+          <!-- Company info -->
+          <div class="field-group half-grid">
+            <div>
+              <label>Numele companiei / brandului <span class="req">*</span></label>
+              <input type="text" name="company" placeholder="ex. Irina Schrotter" required />
+            </div>
+            <div>
+              <label>Persoana de contact <span class="req">*</span></label>
+              <input type="text" name="contact_name" placeholder="Nume Prenume" required />
+            </div>
+          </div>
+
+          <div class="field-group half-grid">
+            <div>
+              <label>Email <span class="req">*</span></label>
+              <input type="email" name="email" placeholder="contact@brand.ro" required />
+            </div>
+            <div>
+              <label>Instagram / Website</label>
+              <input type="url" name="website" placeholder="https://" />
+            </div>
+          </div>
+
+          <div class="divider-space" style="margin: .25rem 0"></div>
+          <div class="section-divider"><span>Detalii job</span></div>
+
+          <div class="field-group half-grid">
+            <div>
+              <label>Titlul rolului <span class="req">*</span></label>
+              <input type="text" name="job_title" placeholder="ex. Asistent Stilist" required />
+            </div>
+            <div>
+              <label>Locație <span class="req">*</span></label>
+              <input type="text" name="location" placeholder="ex. București, Cluj" required />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Tip angajare <span class="req">*</span></label>
+            <div class="radio-group">
+              <div class="radio-pill">
+                <input type="radio" name="job_type" id="ft" value="Full-Time" required />
+                <label for="ft">Full-Time</label>
+              </div>
+              <div class="radio-pill">
+                <input type="radio" name="job_type" id="pt" value="Part-Time" />
+                <label for="pt">Part-Time</label>
+              </div>
+              <div class="radio-pill">
+                <input type="radio" name="job_type" id="int" value="Internship" />
+                <label for="int">Internship</label>
+              </div>
+              <div class="radio-pill">
+                <input type="radio" name="job_type" id="fl" value="Freelance" />
+                <label for="fl">Freelance / Proiect</label>
+              </div>
+              <div class="radio-pill">
+                <input type="radio" name="job_type" id="ac" value="Assist Call" />
+                <label for="ac">Assist Call</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group half-grid">
+            <div>
+              <label>Deadline aplicare</label>
+              <input type="text" name="deadline" placeholder="ex. 30 Iunie 2025" />
+            </div>
+            <div>
+              <label>Salariu / Onorariu</label>
+              <input type="text" name="salary" placeholder="ex. 4000–5500 RON / negociabil" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Plătit? <span class="req">*</span></label>
+            <div class="radio-group">
+              <div class="radio-pill">
+                <input type="radio" name="paid" id="paid-yes" value="Da — plătit" required />
+                <label for="paid-yes">Da — plătit</label>
+              </div>
+              <div class="radio-pill">
+                <input type="radio" name="paid" id="paid-credit" value="Credit / Portofoliu" />
+                <label for="paid-credit">Credit / Portofoliu</label>
+              </div>
+              <div class="radio-pill">
+                <input type="radio" name="paid" id="paid-no" value="Neplătit" />
+                <label for="paid-no">Neplătit</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Descrierea rolului &amp; cerințe <span class="req">*</span></label>
+            <textarea name="description" rows="5" placeholder="Responsabilități principale, experiență necesară, skills importante..." required></textarea>
+          </div>
+
+          <div class="field-group">
+            <label>Link de aplicare (URL sau email)</label>
+            <input type="text" name="apply_link" placeholder="https:// sau jobs@brand.ro" />
+          </div>
+
+          <div class="section-divider"><span>Categorii relevante</span></div>
+
+          <div class="field-group">
+            <label>Selectează tot ce se aplică</label>
+            <div class="checkbox-group">
+              <label class="checkbox-item">
+                <input type="checkbox" name="category" value="Styling" />
+                <span>Styling &amp; Wardrobing</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="category" value="Fotografie" />
+                <span>Fotografie de modă</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="category" value="Design vestimentar" />
+                <span>Design vestimentar</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="category" value="Visual Merchandising" />
+                <span>Visual Merchandising</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="category" value="PR & Marketing" />
+                <span>PR &amp; Marketing de modă</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="category" value="Social Media" />
+                <span>Social Media &amp; Content</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="category" value="Productie" />
+                <span>Producție foto / video</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="category" value="Retail" />
+                <span>Retail &amp; Buying</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Informații suplimentare sau mesaj</label>
+            <textarea name="notes" rows="3" placeholder="Orice detaliu relevant pe care vrei să îl menționezi..."></textarea>
+          </div>
+
+          <p class="form-note">Prin trimiterea acestui formular ești de acord ca informațiile să fie publicate pe pagina de Instagram @fashionro.careers. Ne rezervăm dreptul de a edita textul pentru claritate și format. Nu percepem nicio taxă pentru publicare în această etapă.</p>
+
+          <button type="submit" class="submit-btn"><span>Trimite anunțul →</span></button>
+        </form>
+      </div>
+
+      <div id="brands-success" class="success-msg">
+        <div class="success-icon">✓</div>
+        <p class="success-title">Mulțumim!</p>
+        <p class="success-sub">Anunțul tău a fost primit.<br>Îl vom publica în curând.</p>
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════
+         FORM 2 — TALENT / STUDENTS
+    ══════════════════════════════════════════ -->
+    <section id="form-talent" class="form-panel">
+      <div class="form-header">
+        <p class="form-eyebrow">Înscrie-te</p>
+        <h2 class="form-title">Ești<br>creativ?</h2>
+        <p class="form-desc">Abonează-te la newsletter sau înregistrează-te pentru oportunități de asistență. Primul cu jobul.</p>
+      </div>
+
+      <div id="talent-form-wrap">
+        <form id="talent-form" onsubmit="handleSubmit(event, 'talent')">
+
+          <!-- Personal info -->
+          <div class="field-group half-grid">
+            <div>
+              <label>Prenume <span class="req">*</span></label>
+              <input type="text" name="first_name" placeholder="Andreea" required />
+            </div>
+            <div>
+              <label>Nume <span class="req">*</span></label>
+              <input type="text" name="last_name" placeholder="Ionescu" required />
+            </div>
+          </div>
+
+          <div class="field-group half-grid">
+            <div>
+              <label>Email <span class="req">*</span></label>
+              <input type="email" name="email" placeholder="tu@email.com" required />
+            </div>
+            <div>
+              <label>Telefon</label>
+              <input type="tel" name="phone" placeholder="+40 7xx xxx xxx" />
+            </div>
+          </div>
+
+          <div class="field-group half-grid">
+            <div>
+              <label>Oraș <span class="req">*</span></label>
+              <input type="text" name="city" placeholder="București, Cluj, Iași..." required />
+            </div>
+            <div>
+              <label>Instagram / Portofoliu</label>
+              <input type="text" name="portfolio" placeholder="@handle sau https://" />
+            </div>
+          </div>
+
+          <div class="section-divider"><span>Profil profesional</span></div>
+
+          <div class="field-group">
+            <label>Domeniu principal <span class="req">*</span></label>
+            <div class="radio-group">
+              <div class="radio-pill">
+                <input type="radio" name="domain" id="d-styling" value="Styling" required />
+                <label for="d-styling">Styling</label>
+              </div>
+              <div class="radio-pill">
+                <input type="radio" name="domain" id="d-foto" value="Fotografie" />
+                <label for="d-foto">Fotografie</label>
+              </div>
+              <div class="radio-pill">
+                <input type="radio" name="domain" id="d-design" value="Design vestimentar" />
+                <label for="d-design">Design vestimentar</label>
+              </div>
+              <div class="radio-pill">
+                <input type="radio" name="domain" id="d-vm" value="Visual Merchandising" />
+                <label for="d-vm">Visual Merch</label>
+              </div>
+              <div class="radio-pill">
+                <input type="radio" name="domain" id="d-pr" value="PR & Marketing" />
+                <label for="d-pr">PR &amp; Marketing</label>
+              </div>
+              <div class="radio-pill">
+                <input type="radio" name="domain" id="d-content" value="Content & Social" />
+                <label for="d-content">Content &amp; Social</label>
+              </div>
+              <div class="radio-pill">
+                <input type="radio" name="domain" id="d-other" value="Altele" />
+                <label for="d-other">Altele</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Nivel experiență <span class="req">*</span></label>
+            <div class="radio-group">
+              <div class="radio-pill">
+                <input type="radio" name="experience" id="e-student" value="Student" required />
+                <label for="e-student">Student</label>
+              </div>
+              <div class="radio-pill">
+                <input type="radio" name="experience" id="e-fresh" value="Proaspat absolvent" />
+                <label for="e-fresh">Proaspăt absolvent</label>
+              </div>
+              <div class="radio-pill">
+                <input type="radio" name="experience" id="e-junior" value="Junior (1-3 ani)" />
+                <label for="e-junior">Junior 1–3 ani</label>
+              </div>
+              <div class="radio-pill">
+                <input type="radio" name="experience" id="e-mid" value="Mid (3-6 ani)" />
+                <label for="e-mid">Mid 3–6 ani</label>
+              </div>
+              <div class="radio-pill">
+                <input type="radio" name="experience" id="e-senior" value="Senior (6+ ani)" />
+                <label for="e-senior">Senior 6+</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Ce cauți? <span class="req">*</span></label>
+            <div class="checkbox-group">
+              <label class="checkbox-item">
+                <input type="checkbox" name="looking_for" value="Newsletter" />
+                <span>Newsletter săptămânal cu joburi &amp; oportunități</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="looking_for" value="Assist calls styling" />
+                <span>Assist calls — stilist (plătite &amp; volunteer)</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="looking_for" value="Assist calls foto" />
+                <span>Assist calls — fotografie</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="looking_for" value="Internship" />
+                <span>Stagii de practică / internship</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="looking_for" value="Full-time job" />
+                <span>Job full-time</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="looking_for" value="Freelance" />
+                <span>Proiecte freelance</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Disponibilitate pentru assist</label>
+            <div class="radio-group">
+              <div class="radio-pill">
+                <input type="radio" name="availability" id="av-full" value="Full day" />
+                <label for="av-full">Full day</label>
+              </div>
+              <div class="radio-pill">
+                <input type="radio" name="availability" id="av-half" value="Half day" />
+                <label for="av-half">Half day</label>
+              </div>
+              <div class="radio-pill">
+                <input type="radio" name="availability" id="av-weekend" value="Weekend" />
+                <label for="av-weekend">Weekend</label>
+              </div>
+              <div class="radio-pill">
+                <input type="radio" name="availability" id="av-flex" value="Flexibil" />
+                <label for="av-flex">Flexibil</label>
+              </div>
+              <div class="radio-pill">
+                <input type="radio" name="availability" id="av-na" value="Nu caut assist" />
+                <label for="av-na">Nu caut assist</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Prezintă-te pe scurt</label>
+            <textarea name="bio" rows="4" placeholder="Cine ești, ce ai lucrat până acum, ce vrei să faci în modă..."></textarea>
+          </div>
+
+          <div class="field-group">
+            <label>Cum ai aflat de noi?</label>
+            <select name="source">
+              <option value="" disabled selected>— selectează —</option>
+              <option value="Instagram">Instagram</option>
+              <option value="Recomandat de cineva">Recomandat de cineva</option>
+              <option value="Google">Google</option>
+              <option value="Universitate / școală">Universitate / școală</option>
+              <option value="Alt canal">Alt canal</option>
+            </select>
+          </div>
+
+          <p class="form-note">Datele tale sunt folosite exclusiv pentru a te notifica de oportunități relevante. Nu le împărtășim cu terțe părți. Te poți dezabona oricând prin simplu reply la newsletter.</p>
+
+          <button type="submit" class="submit-btn"><span>Mă înscriu →</span></button>
+        </form>
+      </div>
+
+      <div id="talent-success" class="success-msg">
+        <div class="success-icon">✓</div>
+        <p class="success-title">Ești înscris!</p>
+        <p class="success-sub">Bine ai venit în comunitate.<br>Urmărește-ne pe Instagram pentru cele mai noi joburi.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>@fashionro.careers</strong> &nbsp;·&nbsp; Industria modei din România
+  </footer>
+
+  <script>
+    function switchTab(tab, btn) {
+      // panels
+      document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('form-' + tab).classList.add('active');
+      // buttons
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      // scroll to top of form
+      window.scrollTo({ top: document.querySelector('.tab-nav').offsetTop - 10, behavior: 'smooth' });
+    }
+
+    function handleSubmit(e, formId) {
+      e.preventDefault();
+      const form = e.target;
+      const wrap = document.getElementById(formId + '-form-wrap');
+      const success = document.getElementById(formId + '-success');
+      // In production, you would POST to your backend / Google Apps Script here.
+      // For now we show the success state.
+      wrap.style.display = 'none';
+      success.classList.add('show');
+    }
+  </script>
+
+</body>
+</html>
